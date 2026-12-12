@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AbasDia } from '@/componentes/AbasDia';
-import { Cabecalho } from '@/componentes/Cabecalho';
 import { Formulario } from '@/componentes/Formulario';
 import { LinkReservar } from '@/componentes/LinkReservar';
 import type { Momento } from '@/componentes/Momentos';
 import { Ornamento } from '@/componentes/Ornamento';
 import { destinoCentro, destinoIlhas, destinoLitoral, destinoReconcavo } from '@/componentes/pinturas';
+import { TrocaPagina } from '@/componentes/TrocaPagina';
 import { Rodape } from '@/componentes/Rodape';
 import { paginaMeta } from '@/lib/meta';
 
@@ -73,9 +73,9 @@ const dias: { id: string; nome: string; momentos: Momento[] }[] = [
 export default function Viajar() {
   return (
     <>
-      <Cabecalho pagina="viajar" />
       <main id="conteudo">
         <div className="inicio-topo">
+          <TrocaPagina atual="viajar" />
           <div className="abertura abertura-interna largura">
             <h1>
               <span className="surgir">Salvador, as ilhas e o litoral</span>

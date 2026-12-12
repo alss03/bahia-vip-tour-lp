@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Libre_Caslon_Display, Libre_Caslon_Text } from 'next/font/google';
 import dados, { zap } from '@/lib/dados';
+import { Cabecalho } from '@/componentes/Cabecalho';
 import { RevelarAoRolar } from '@/componentes/RevelarAoRolar';
 import './globals.css';
 
@@ -35,6 +36,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="pular" href="#conteudo">
           Pular para o conteúdo
         </a>
+        <Cabecalho />
         {children}
         <RevelarAoRolar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(empresa).replace(/</g, '\\u003c') }} />

@@ -10,5 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, changeFrequency: 'monthly', priority: 1 },
     { url: `${base}/viajar`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/negocios`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/quem-somos`, changeFrequency: 'yearly', priority: 0.6 },
   ];
 }

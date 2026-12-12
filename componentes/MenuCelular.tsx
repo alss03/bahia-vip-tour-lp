@@ -13,10 +13,14 @@ export function MenuCelular({ itens, zapHref, telefone }: { itens: Item[]; zapHr
   useEffect(() => {
     if (!aberto) return;
     const fechar = (e: KeyboardEvent) => e.key === 'Escape' && setAberto(false);
+    const larga = window.matchMedia('(min-width: 761px)');
+    const aoMudar = () => larga.matches && setAberto(false);
     document.addEventListener('keydown', fechar);
+    larga.addEventListener('change', aoMudar);
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', fechar);
+      larga.removeEventListener('change', aoMudar);
       document.body.style.overflow = '';
     };
   }, [aberto]);
@@ -28,7 +32,7 @@ export function MenuCelular({ itens, zapHref, telefone }: { itens: Item[]; zapHr
           {aberto ? <path d="M6 6L24 24M24 6L6 24" /> : <path d="M4 9h22M4 15h22M4 21h22" />}
         </svg>
       </button>
-      <div id="menu-celular" className="menu-painel" hidden={!aberto}>
+      <div id="menu-celular" className={`menu-painel${aberto ? ' aberto' : ''}`} inert={!aberto}>
         <div className="friso" aria-hidden="true" />
         <div className="menu-painel-topo">
           <Link className="marca" href="/" onClick={() => setAberto(false)}>
@@ -44,16 +48,18 @@ export function MenuCelular({ itens, zapHref, telefone }: { itens: Item[]; zapHr
           </button>
         </div>
         <nav className="menu-painel-links" aria-label="Principal">
-          {itens.map(({ href, nome, atual }) => (
-            <Link key={nome} href={href} aria-current={atual ? 'page' : undefined} onClick={() => setAberto(false)}>
+          {itens.map(({ href, nome, atual }, i) => (
+            <Link key={nome} href={href} style={{ '--i': i } as React.CSSProperties} aria-current={atual ? 'page' : undefined} onClick={() => setAberto(false)}>
               {nome}
             </Link>
           ))}
         </nav>
-        <a className="botao botao-urucum menu-painel-zap" href={zapHref}>
-          Falar no WhatsApp
-        </a>
-        {telefone && <p className="menu-painel-fone">{telefone}</p>}
+        <div className="menu-painel-rodape">
+          <a className="botao botao-urucum menu-painel-zap" href={zapHref}>
+            Falar no WhatsApp
+          </a>
+          {telefone && <p className="menu-painel-fone">{telefone}</p>}
+        </div>
       </div>
     </>
   );

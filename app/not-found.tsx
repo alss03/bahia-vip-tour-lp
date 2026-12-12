@@ -1,12 +1,10 @@
 import Link from 'next/link';
-import { Cabecalho } from '@/componentes/Cabecalho';
 import { Ornamento } from '@/componentes/Ornamento';
 import { Rodape } from '@/componentes/Rodape';
 
 export default function NaoEncontrada() {
   return (
     <>
-      <Cabecalho pagina="inicio" />
       <main id="conteudo" className="inicio-topo nao-encontrada">
         <div className="abertura largura">
           <h1>

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Cabecalho } from '@/componentes/Cabecalho';
 import { Formulario } from '@/componentes/Formulario';
 import { Momentos } from '@/componentes/Momentos';
 import { Ornamento } from '@/componentes/Ornamento';
 import { Porta } from '@/componentes/Porta';
 import { mapaTrajetos, pinturaCidade } from '@/componentes/pinturas';
+import { TrocaPagina } from '@/componentes/TrocaPagina';
 import { Rodape } from '@/componentes/Rodape';
 import dados from '@/lib/dados';
 import { paginaMeta } from '@/lib/meta';
@@ -40,9 +40,9 @@ export default function Negocios() {
 
   return (
     <>
-      <Cabecalho pagina="negocios" />
       <main id="conteudo">
         <div className="inicio-topo">
+          <TrocaPagina atual="negocios" />
           <div className="abertura abertura-interna largura">
             <h1>
               <span className="surgir">Para quem não pode</span>

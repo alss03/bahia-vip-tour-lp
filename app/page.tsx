@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { AvisoZap, BotaoZap } from '@/componentes/BotaoZap';
-import { Cabecalho } from '@/componentes/Cabecalho';
 import { Ornamento } from '@/componentes/Ornamento';
 import { Porta } from '@/componentes/Porta';
 import { pinturaCidade, pinturaMar } from '@/componentes/pinturas';
 import { Rodape } from '@/componentes/Rodape';
 import dados from '@/lib/dados';
+import { pilares } from '@/lib/pilares';
 import { paginaMeta } from '@/lib/meta';
 
 export const metadata: Metadata = paginaMeta(
@@ -14,18 +14,11 @@ export const metadata: Metadata = paginaMeta(
   '/',
 );
 
-const pilares = [
-  ['Motorista', 'Apresentado, discreto e atento a quem viaja com você.'],
-  ['Pontualidade', 'Horário combinado é horário cumprido, no aeroporto ou na reunião.'],
-  ['Conhecimento', 'O melhor trajeto, a melhor hora e a história de cada lugar.'],
-];
-
 export default function Inicio() {
   const { depoimento } = dados;
 
   return (
     <>
-      <Cabecalho pagina="inicio" />
       <main id="conteudo">
         <div className="inicio-topo">
           <div className="abertura largura">
@@ -66,7 +59,7 @@ export default function Inicio() {
 
         <div className="faixa-azulejo" aria-hidden="true" />
 
-        <section id="quem-somos" className="faixa-areia pilares-secao">
+        <section className="faixa-areia pilares-secao">
           <div className="largura">
             <h2>O mesmo cuidado nas duas portas</h2>
             <div className="pilares">

@@ -1,18 +1,20 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import dados, { linkZap } from '@/lib/dados';
-import { BotaoZap } from './BotaoZap';
 import { MenuCelular } from './MenuCelular';
 
-type Pagina = 'inicio' | 'viajar' | 'negocios';
-
-/** Mesma barra em todas as páginas; a página atual ganha um fio dourado. */
-export function Cabecalho({ pagina }: { pagina: Pagina }) {
+/** Fica no layout: não é recriado ao trocar de página. A página atual ganha um fio dourado. */
+export function Cabecalho() {
+  const caminho = usePathname();
   const itens = [
-    { href: '/viajar', nome: 'Viajar', atual: pagina === 'viajar' },
-    { href: '/negocios', nome: 'Negócios', atual: pagina === 'negocios' },
-    { href: '/#quem-somos', nome: 'Quem somos', atual: false },
+    { href: '/viajar', nome: 'Viajar', atual: caminho.startsWith('/viajar') },
+    { href: '/negocios', nome: 'Negócios', atual: caminho.startsWith('/negocios') },
+    { href: '/quem-somos', nome: 'Quem somos', atual: caminho.startsWith('/quem-somos') },
   ];
+  const zap = linkZap();
 
   return (
     <>
@@ -30,8 +32,10 @@ export function Cabecalho({ pagina }: { pagina: Pagina }) {
             ))}
           </nav>
           <div className="topo-direita">
-            <BotaoZap className="botao botao-noite topo-zap">WhatsApp</BotaoZap>
-            <MenuCelular itens={itens} zapHref={linkZap()} telefone={dados.telefone} />
+            <a className="botao botao-noite topo-zap" href={zap} target="_blank" rel="noopener">
+              WhatsApp
+            </a>
+            <MenuCelular itens={itens} zapHref={zap} telefone={dados.telefone} />
           </div>
         </div>
       </header>
